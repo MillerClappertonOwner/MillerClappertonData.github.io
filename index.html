@@ -2,9 +2,375 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brew Haven - Artisan Coffee Shop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #6F4E37 0%, #8B6F47 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #FFD4A3;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(111, 78, 55, 0.8), rgba(111, 78, 55, 0.8)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23D2B48C" width="1200" height="600"/><path fill="%238B7355" d="M0,200 Q300,150 600,200 T1200,200 L1200,400 Q600,450 0,400 Z" opacity="0.3"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 120px 2rem;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .cta-button {
+            background: #D4A574;
+            color: #2c2c2c;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .cta-button:hover {
+            background: #FFD4A3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: #6F4E37;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            color: #8B6F47;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-item {
+            background: #F5E6D3;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 4px solid #8B6F47;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .menu-item h3 {
+            color: #6F4E37;
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            color: #D4A574;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-top: 1rem;
+        }
+
+        .testimonials {
+            background: #F9F3EE;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .stars {
+            color: #FFD700;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .testimonial p {
+            font-style: italic;
+            margin-bottom: 1rem;
+            color: #666;
+        }
+
+        .author {
+            font-weight: bold;
+            color: #6F4E37;
+        }
+
+        .contact-section {
+            background: #6F4E37;
+            color: white;
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            color: white;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .contact-item {
+            padding: 1.5rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+
+        .contact-item h3 {
+            color: #FFD4A3;
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            background: #3d3d3d;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            section {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
 </head>
 <body>
+    <header>
+        <nav>
+            <div class="logo">☕ BREW HAVEN</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
 
+    <section class="hero" id="home">
+        <div>
+            <h1>Welcome to Brew Haven</h1>
+            <p>Where Every Cup Tells a Story</p>
+            <button class="cta-button">Explore Our Menu</button>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>About Our Coffee Shop</h2>
+        <div class="about-content">
+            <div>
+                <h3>Crafted with Passion</h3>
+                <p>At Brew Haven, we believe that coffee is more than just a beverage—it's an experience. Since 2015, we've been roasting the finest beans from sustainable farms across the globe, bringing you authentic, richly flavorful coffee that awakens your senses.</p>
+                <p style="margin-top: 1rem;">Our baristas are certified specialists, trained in the art of espresso extraction, latte art, and the perfect pour-over technique. Every cup is a masterpiece.</p>
+            </div>
+            <div style="text-align: center;">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">🌍</div>
+                <h3>Our Values</h3>
+                <ul style="text-align: left; display: inline-block;">
+                    <li>✨ Quality & Freshness</li>
+                    <li>🌱 Sustainability</li>
+                    <li>❤️ Community Care</li>
+                    <li>🎨 Artisan Craftsmanship</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu">
+        <h2>Our Signature Drinks</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <h3>The Velvet Espresso</h3>
+                <p>Double shot of our signature Brazilian blend with a silky microfoam. Pure perfection.</p>
+                <div class="price">$3.50</div>
+            </div>
+            <div class="menu-item">
+                <h3>Haven's Cappuccino</h3>
+                <p>Smooth espresso topped with perfectly steamed milk and artistic latte art design.</p>
+                <div class="price">$4.50</div>
+            </div>
+            <div class="menu-item">
+                <h3>Caramel Dream</h3>
+                <p>Vanilla latte infused with caramel sauce and topped with whipped cream drizzle.</p>
+                <div class="price">$5.00</div>
+            </div>
+            <div class="menu-item">
+                <h3>The Cold Brew</h3>
+                <p>Smooth cold-brewed concentrate over ice with a splash of your choice of milk.</p>
+                <div class="price">$4.00</div>
+            </div>
+            <div class="menu-item">
+                <h3>Chai Latte Fusion</h3>
+                <p>Aromatic spiced chai blended with creamy milk and a hint of honey sweetness.</p>
+                <div class="price">$4.75</div>
+            </div>
+            <div class="menu-item">
+                <h3>Mocha Indulgence</h3>
+                <p>Rich espresso combined with silky steamed milk and premium chocolate. A true delight.</p>
+                <div class="price">$5.25</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials" id="testimonials">
+        <h2>What Our Customers Say</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial">
+                <div class="stars">★★★★★</div>
+                <p>"The best coffee in town! Every visit feels like a warm hug. The baristas know my order by heart!"</p>
+                <div class="author">- Sarah M.</div>
+            </div>
+            <div class="testimonial">
+                <div class="stars">★★★★★</div>
+                <p>"Brew Haven's attention to detail is remarkable. The coffee quality is exceptional and the ambiance is perfect for working."</p>
+                <div class="author">- Michael T.</div>
+            </div>
+            <div class="testimonial">
+                <div class="stars">★★★★★</div>
+                <p>"I've tried coffee shops around the world, and this place ranks in my top 3. The artistry in every cup is evident!"</p>
+                <div class="author">- Emma L.</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <h2>Visit Us Today</h2>
+        <div class="contact-info">
+            <div class="contact-item">
+                <h3>📍 Location</h3>
+                <p>123 Coffee Street<br>Downtown District<br>Brew City, BC 12345</p>
+            </div>
+            <div class="contact-item">
+                <h3>⏰ Hours</h3>
+                <p>Mon-Fri: 6:00 AM - 8:00 PM<br>Sat-Sun: 7:00 AM - 9:00 PM<br>Closed on Holidays</p>
+            </div>
+            <div class="contact-item">
+                <h3>📞 Contact</h3>
+                <p>Phone: (555) 123-4567<br>Email: hello@brewhaven.com<br>Instagram: @BrewHaven</p>
+            </div>
+        </div>
+        <button class="cta-button" style="margin-top: 2rem;">Order Online</button>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Brew Haven Coffee Shop. All rights reserved. | Crafted with ☕ and ❤️</p>
+    </footer>
 </body>
 </html>
